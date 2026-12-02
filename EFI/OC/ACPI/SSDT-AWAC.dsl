@@ -1,35 +1,32 @@
 /*
  * Intel ACPI Component Architecture
- * AML/ASL+ Disassembler version 20210930 (32-bit version)
- * Copyright (c) 2000 - 2021 Intel Corporation
+ * AML/ASL+ Disassembler version 20260930 (64-bit version)
+ * Copyright (c) 2000 - 2026 Intel Corporation
  * 
  * Disassembling to symbolic ASL+ operators
  *
- * Disassembly of //wsl.localhost/Ubuntu/home/qiyongxiao/ASUS-PRIME-Z690-P-D4-hackintos/D4/EFI/OC/ACPI/SSDT-AWAC.aml, Fri Feb 10 15:29:27 2023
+ * Disassembly of /Users/miyamoto/ASUS-PRIME-Z690-P/EFI/OC/ACPI/SSDT-AWAC.aml
  *
  * Original Table Header:
  *     Signature        "SSDT"
- *     Length           0x00000050 (80)
+ *     Length           0x00000047 (71)
  *     Revision         0x02
- *     Checksum         0x3C
- *     OEM ID           "ACDT"
+ *     Checksum         0x8D
+ *     OEM ID           "OCLT"
  *     OEM Table ID     "AWAC"
  *     OEM Revision     0x00000000 (0)
  *     Compiler ID      "INTL"
- *     Compiler Version 0x20180427 (538444839)
+ *     Compiler Version 0x20200925 (538970405)
  */
-DefinitionBlock ("", "SSDT", 2, "ACDT", "AWAC", 0x00000000)
+DefinitionBlock ("", "SSDT", 2, "OCLT", "AWAC", 0x00000000)
 {
-    External (STAS, IntObj)
+    External (STAS, FieldUnitObj)
 
-    Scope (_SB)
+    Scope (\)
     {
-        Method (_INI, 0, NotSerialized)  // _INI: Initialize
+        If (_OSI ("Darwin"))
         {
-            If (_OSI ("Darwin"))
-            {
-                STAS = One
-            }
+            STAS = One
         }
     }
 }

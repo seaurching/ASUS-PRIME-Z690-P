@@ -1,11 +1,11 @@
 /*
  * Intel ACPI Component Architecture
- * AML/ASL+ Disassembler version 20210930 (32-bit version)
- * Copyright (c) 2000 - 2021 Intel Corporation
+ * AML/ASL+ Disassembler version 20260930 (64-bit version)
+ * Copyright (c) 2000 - 2026 Intel Corporation
  * 
  * Disassembling to symbolic ASL+ operators
  *
- * Disassembly of //wsl.localhost/Ubuntu/home/qiyongxiao/ASUS-PRIME-Z690-P-D4-hackintos/D4/EFI/OC/ACPI/SSDT-DTPG.aml, Fri Feb 10 15:27:56 2023
+ * Disassembly of /Users/miyamoto/ASUS-PRIME-Z690-P/EFI/OC/ACPI/SSDT-DTPG.aml
  *
  * Original Table Header:
  *     Signature        "SSDT"
