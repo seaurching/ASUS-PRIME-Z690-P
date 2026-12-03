@@ -35,7 +35,7 @@ Custom OpenCore EFI for the **ASUS PRIME Z690-P D4** (non-WiFi) with Intel 13th-
 | Component | Model |
 | --- | --- |
 | Motherboard | ASUS PRIME Z690-P D4 (no WiFi) |
-| BIOS | PRIME Z690-P D4 BIOS 2014 |
+| BIOS | PRIME Z690-P D4 BIOS 2014 (latest official: 4003, see CFG Lock offset table below) |
 | CPU | Intel Core i7-13700KF (13th gen, no iGPU) |
 | RAM | Asgard Freyr 32GB (8G×4) DDR4 3200MHz |
 | SSD 1 | HIKSEMI C4000 CEO PCIe 4.0 512G (macOS) |
@@ -283,11 +283,21 @@ This EFI uses the native approach with `AppleXcpmCfgLock` / `AppleCpuPmCfgLock` 
 1. Prepare a FAT32 USB drive; disable Secure Boot in BIOS
 2. Copy `RU.efi` to the USB drive (run it from UEFI Shell, or rename it to `BOOTX64.EFI` in `EFI\BOOT\` to boot it directly)
 3. In RU press `Alt + =` to open the UEFI variable editor
-4. Find the `Setup` variable, locate the CFG Lock offset, change the value `01` → `00`
+4. Look up the variable and offset in the "CFG Lock offset reference" table below (both 2014 / 4003: `CpuSetup` offset `0x44`), change `01` → `00`
 5. Press `Ctrl + W` to write and save, then reboot
 6. Verify: run `EFI/OC/Tools/VerifyMsrE2.efi` or `ControlMsrE2.efi` to confirm MSR 0xE2 is unlocked
 
 **Demo video**: [`解锁CFG_Lock.mp4`](解锁CFG_Lock.mp4) (backed up in this repo in case the online version goes down) ｜ Online: [bilibili BV1LV4y1N7jF](https://www.bilibili.com/video/BV1LV4y1N7jF)
+
+**CFG Lock offset reference** (reverse-engineered from the official BIOS CAP's IFR):
+
+| BIOS version | Variable | GUID | Offset | Type & change |
+| --- | --- | --- | --- | --- |
+| **4003 (latest official, 2026-05)** | `CpuSetup` | `{B08F97FF-E6E8-4193-A997-5E9E9B0ADB32}` | **`0x44`** | One Of switch: `Enabled=01` (locked by default) → set `Disabled=00` |
+| 2014 (factory-tested on this machine) | `CpuSetup` | same | **`0x44`** | same |
+
+> ⚠️ **Do NOT touch `0xCB`**: that is `EC Guard Band Value` (an EC thermal parameter, a 1–20 numeric) — changing it won't unlock anything and breaks the EC parameter.
+> ⚠️ Offsets are **identical on 2014 and 4003** (both `CpuSetup+0x44`), but other versions/models are not guaranteed — note it is NOT in the `Setup` variable commonly cited by older guides, so re-verify when changing versions. **CFG Lock resets after every BIOS flash** — re-unlock afterwards.
 
 > Tip: RU 5.42.0435 is a Beta release. If it fails to start (e.g. crashes back to Ventoy), run it from UEFI Shell first, or use the stable [5.34.0426](https://github.com/JamesAmiTw/ru-uefi) (password `cc92d99a-ab87-43c3-99df-a5957ea53be9`).
 

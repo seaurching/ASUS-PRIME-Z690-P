@@ -35,7 +35,7 @@
 | 部件 | 型号 |
 | --- | --- |
 | 主板 | ASUS PRIME Z690-P D4（无 WiFi 版） |
-| BIOS 版本 | PRIME Z690-P D4 BIOS 2014 |
+| BIOS 版本 | PRIME Z690-P D4 BIOS 2014（官方最新版：4003，CFG Lock 偏移见下文） |
 | CPU | Intel Core i7-13700KF（13 代，无核显） |
 | 内存 | Asgard Freyr 32GB（8G×4）DDR4 3200MHz |
 | 硬盘 1 | HIKSEMI C4000 CEO PCIe 4.0 512G（macOS） |
@@ -285,11 +285,21 @@ OpenCanopy **不支持 TTF**（UEFI 环境没有字体光栅化器），只加�
 1. 准备一个 FAT32 格式 U 盘，BIOS 关闭 Secure Boot
 2. 将 `RU.efi` 拷入 U 盘（经 UEFI Shell 运行，或重命名为 `BOOTX64.EFI` 放入 `EFI\BOOT\` 直接引导）
 3. 进入 RU 后按 `Alt + =` 打开 UEFI 变量编辑
-4. 找到 `Setup` 变量，定位 CFG Lock 对应偏移，将值 `01` 改为 `00`
+4. 按下方「CFG Lock 偏移对照」（2014 / 4003 均为 `CpuSetup` 偏移 `0x44`），将值 `01` 改为 `00`
 5. `Ctrl + W` 写入保存，重启
 6. 验证：运行 `EFI/OC/Tools/VerifyMsrE2.efi` 或 `ControlMsrE2.efi` 确认 MSR 0xE2 已解锁
 
 **演示视频**：为防止网络视频下架，已将视频备份至仓库 [`解锁CFG_Lock.mp4`](解锁CFG_Lock.mp4) ｜ 网络版：[bilibili BV1LV4y1N7jF](https://www.bilibili.com/video/BV1LV4y1N7jF)
+
+**CFG Lock 偏移对照**（从官方 BIOS CAP 逆向 IFR 核实）：
+
+| BIOS 版本 | 变量 | GUID | 偏移 | 类型与改法 |
+| --- | --- | --- | --- | --- |
+| **4003（官方最新版，2026-05）** | `CpuSetup` | `{B08F97FF-E6E8-4193-A997-5E9E9B0ADB32}` | **`0x44`** | One Of 开关：`Enabled=01`（默认即锁定）→ 改 `Disabled=00` |
+| 2014（本机出厂实测） | `CpuSetup` | 同上 | **`0x44`** | 同上 |
+
+> ⚠️ **勿改 `0xCB`**：那是 `EC Guard Band Value`（EC 散热参数，1~20 数值），改它既解不了锁，还会破坏 EC 参数。
+> ⚠️ 2014 与 4003 偏移**一致**（均 `CpuSetup+0x44`），但其它版本/型号不保证——注意它不在早期教程常见的 `Setup` 变量里，换版本建议重新核实；**每次刷写 BIOS 后 CFG Lock 会复位**，需重新解锁。
 
 > 提示：RU 5.42.0435 为 Beta 版，若无法启动（如经 Ventoy 引导闪退），可先进 UEFI Shell 再运行，或改用稳定版 [5.34.0426](https://github.com/JamesAmiTw/ru-uefi)（密码 `cc92d99a-ab87-43c3-99df-a5957ea53be9`）。
 
