@@ -297,15 +297,6 @@
 		<dict>
 			<key>Add</key>
 			<dict>
-				<key>#PciRoot(0x0)/Pci(0x17,0x0)</key>
-				<dict>
-					<key>AAPL,slot-name</key>
-					<string>Internal@0,23,0</string>
-					<key>device_type</key>
-					<string>Mass Storage Controller</string>
-					<key>model</key>
-					<string>Alder Lake-S PCH SATA Controller[AHCI Mode]</string>
-				</dict>
 				<key>PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/Pci(0x0,0x0)/Pci(0x0,0x0)</key>
 				<dict>
 					<key>AAPL,slot-name</key>
@@ -984,7 +975,7 @@
 				<key>AppleCpuPmCfgLock</key>
 				<false/>
 				<key>AppleXcpmCfgLock</key>
-				<false/>
+				<true/>
 				<key>AppleXcpmExtraMsrs</key>
 				<false/>
 				<key>AppleXcpmForceBoost</key>
@@ -1051,13 +1042,13 @@
 				<key>HibernateMode</key>
 				<string>None</string>
 				<key>HibernateSkipsPicker</key>
-				<true/>
+				<false/>
 				<key>HideAuxiliary</key>
-				<true/>
+				<false/>
 				<key>InstanceIdentifier</key>
 				<string></string>
 				<key>LauncherOption</key>
-				<string>Disabled</string>
+				<string>Full</string>
 				<key>LauncherPath</key>
 				<string>Default</string>
 				<key>PickerAttributes</key>
@@ -1084,7 +1075,7 @@
 				<key>ApplePanic</key>
 				<false/>
 				<key>DisableWatchDog</key>
-				<false/>
+				<true/>
 				<key>DisplayDelay</key>
 				<integer>0</integer>
 				<key>DisplayLevel</key>
@@ -1094,7 +1085,7 @@
 				<key>SysReport</key>
 				<false/>
 				<key>Target</key>
-				<integer>0</integer>
+				<integer>119</integer>
 			</dict>
 			<key>Entries</key>
 			<array/>
@@ -1508,20 +1499,6 @@
 					<key>Path</key>
 					<string>NvmExpressDxe.efi</string>
 				</dict>
-				<dict>
-					<key>Arguments</key>
-					<string></string>
-					<key>Comment</key>
-					<string></string>
-					<key>Enabled</key>
-					<false/>
-					<key>HideVerbose</key>
-					<false/>
-					<key>LoadEarly</key>
-					<false/>
-					<key>Path</key>
-					<string>OpenVariableRuntimeDxe.efi</string>
-				</dict>
 			</array>
 			<key>Input</key>
 			<dict>
@@ -1547,7 +1524,7 @@
 				<key>ClearScreenOnModeSwitch</key>
 				<false/>
 				<key>ConsoleFont</key>
-				<string>LXGWWenKaiMono-Regular.ttf</string>
+				<string></string>
 				<key>ConsoleMode</key>
 				<string>Max</string>
 				<key>DirectGopRendering</key>
