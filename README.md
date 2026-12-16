@@ -2,7 +2,9 @@
 
 > 语言：**简体中文** ｜ [English](README_en.md)
 
-为 **ASUS PRIME Z690-P D4**（无 WiFi 版）定制的 OpenCore EFI，搭载 Intel 13 代 i7-13700KF + AMD RX 6600，实测在 **macOS Ventura 13.0 – 13.7** 下稳定运行，显卡、声卡、有线网卡、WiFi、蓝牙、睡眠均正常。
+为 **ASUS PRIME Z690-P D4**（无 WiFi 版）定制的 OpenCore EFI，搭载 Intel 13 代 i7-13700KF + AMD RX 6600。
+
+**当前分支为 macOS 15 (Sequoia) 配置**（由 macOS 13 Ventura 升级而来）；macOS 13 (Ventura) 版本见 [v1.0.0](https://github.com/seaurching/ASUS-PRIME-Z690-P/releases/tag/v1.0.0)。显卡、声卡、有线网卡、WiFi、蓝牙、睡眠均正常。
 
 **当前版本**：OpenCore **1.0.8**（2026-09-28 更新）｜ Kext 全量同步更新（Lilu 1.7.3 / VirtualSMC 1.3.9 / AppleALC 1.9.9 / CpuTopologyRebuild 2.0.2 等）
 
@@ -65,7 +67,7 @@
 | 独立显卡风扇停转 | ✅ | 定制 `PP_PhmSoftPowerPlayTable` 关闭风扇自动启转 |
 | 启动菜单中文字体 | ✅ | 霞鹜文楷 Mono 烘焙为 OpenCanopy 位图字体（2x） |
 | iMessage / FaceTime | ⚠️ | 需使用 OpenCore Configurator / GenSMBIOS 生成自己的 SMBIOS 序列号 |
-| macOS Sonoma 14+ | ⛔ | 未测试 |
+| macOS 15 Sequoia | ✅ | 当前分支配置（由 macOS 13 Ventura 升级） |
 
 ## BIOS 设置
 
@@ -311,7 +313,7 @@ OpenCanopy **不支持 TTF**（UEFI 环境没有字体光栅化器），只加�
 - ACPI 表里被禁用的 5 张各有原因（见 ACPI 表格"状态"列），不要盲目重新启用——ARTC/HPET 需配套 rename 补丁才能安全生效。
 - 启动菜单字体不支持 TTF：`Resources/Font/LXGWWenKaiMono-Regular.ttf` 仅是烘焙源文件，实际生效的是 `Font_1x/2x.bin+png`；更换字体后须重新烘焙（见「启动菜单字体」）。
 - `oldConfig.plist` 为历史配置备份，勿作为引导配置使用。
-- 本 EFI 实测范围为 macOS Ventura 13.0 – 13.7，更高版本请自行测试。
+- 本分支为 **macOS 15 (Sequoia)** 配置；macOS 13 (Ventura) 配置见 [v1.0.0](https://github.com/seaurching/ASUS-PRIME-Z690-P/releases/tag/v1.0.0)。
 
 ## 免责声明
 

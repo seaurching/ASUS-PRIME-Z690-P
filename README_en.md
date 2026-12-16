@@ -2,7 +2,9 @@
 
 > Language: [简体中文](README.md) ｜ **English**
 
-Custom OpenCore EFI for the **ASUS PRIME Z690-P D4** (non-WiFi) with Intel 13th-gen i7-13700KF + AMD RX 6600. Tested stable on **macOS Ventura 13.0 – 13.7** — GPU acceleration, audio, Ethernet, WiFi, Bluetooth and sleep all working.
+Custom OpenCore EFI for the **ASUS PRIME Z690-P D4** (non-WiFi) with Intel 13th-gen i7-13700KF + AMD RX 6600.
+
+**This branch is the macOS 15 (Sequoia) configuration** (upgraded from macOS 13 Ventura); the macOS 13 (Ventura) build is preserved at [v1.0.0](https://github.com/seaurching/ASUS-PRIME-Z690-P/releases/tag/v1.0.0). GPU acceleration, audio, Ethernet, WiFi, Bluetooth and sleep all working.
 
 **Current version**: OpenCore **1.0.8** (updated 2026-09-28) ｜ Kexts fully updated as well (Lilu 1.7.3 / VirtualSMC 1.3.9 / AppleALC 1.9.9 / CpuTopologyRebuild 2.0.2 etc.)
 
@@ -65,7 +67,7 @@ Custom OpenCore EFI for the **ASUS PRIME Z690-P D4** (non-WiFi) with Intel 13th-
 | GPU fan stop | ✅ | Custom `PP_PhmSoftPowerPlayTable` disables fan auto-spin |
 | Boot picker Chinese font | ✅ | LXGW WenKai Mono baked into OpenCanopy bitmap font (2x) |
 | iMessage / FaceTime | ⚠️ | Generate your own SMBIOS with OpenCore Configurator / GenSMBIOS |
-| macOS Sonoma 14+ | ⛔ | Untested |
+| macOS 15 Sequoia | ✅ | Current branch (upgraded from macOS 13 Ventura) |
 
 ## BIOS Setup
 
@@ -309,7 +311,7 @@ This EFI uses the native approach with `AppleXcpmCfgLock` / `AppleCpuPmCfgLock` 
 - The 5 disabled SSDTs each have a reason (see the "Status" column in the ACPI table) — do not re-enable blindly; ARTC/HPET need companion rename patches to work safely.
 - The boot picker font does not support TTF: `Resources/Font/LXGWWenKaiMono-Regular.ttf` is only the baking source; what actually loads is `Font_1x/2x.bin+png`. Re-bake after changing fonts (see "Boot Picker Font").
 - `oldConfig.plist` is a historical backup — do not use it as a boot config.
-- Tested up to macOS Ventura 13.7; newer versions are untested.
+- This branch targets **macOS 15 (Sequoia)**; the macOS 13 (Ventura) configuration is preserved at [v1.0.0](https://github.com/seaurching/ASUS-PRIME-Z690-P/releases/tag/v1.0.0).
 
 ## Disclaimer
 
